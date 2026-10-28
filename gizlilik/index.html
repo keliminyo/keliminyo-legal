@@ -16,6 +16,7 @@
       <li>Kullanıcı seçerse kullanıcı adı.</li>
       <li>Günlük oyun ilerlemesi, tahmin sonuçları, süreler ve skorlar.</li>
       <li>Cihazda saklanan oyun istatistikleri, ayarlar ve hatırlatma tercihi.</li>
+      <li>Cihazda tutulan rastgele günlük katılım kurulum anahtarı; sunucuda bu anahtarın SHA-256 özeti, İstanbul günü, mücadele modu ve mevcut denemeye ait geçici bağlantı.</li>
     </ul>
     <p>Keliminyo ad, e-posta, konum, rehber, fotoğraf, mikrofon verisi veya reklam kimliği istemez. Bildirimler cihazda planlanır; bildirim anahtarı sunucuya gönderilmez.</p>
 
@@ -26,7 +27,8 @@
     <p>Sunucu, veritabanı ve anonim oturum hizmeti için Supabase kullanılır. Veriler bu hizmetin altyapısında uygulama işlevlerini sağlamak amacıyla işlenir. Keliminyo kullanıcı verilerini satmaz ve reklam amacıyla paylaşmaz. Ağ iletişimi HTTPS/TLS ile korunur.</p>
 
     <h2>Saklama ve silme</h2>
-    <p>Sunucu verileri kullanıcı silme işlemini başlatana veya hizmet için gerekli olmadığına karar verilene kadar saklanır. Uygulamadaki “Gizlilik ve veriler” ekranından hesap ve ilişkili aktif sunucu kayıtları kalıcı olarak silinebilir. Cihazdaki kayıtlar da aynı işlemle kaldırılır. Altyapı yedekleri hizmet sağlayıcının sınırlı yedek yaşam döngüsü içinde silinir ve aktif kullanım için geri yüklenmez.</p>
+    <p>Hesaba ait sunucu verileri kullanıcı silme işlemini başlatana veya hizmet için gerekli olmadığına karar verilene kadar saklanır. Uygulamadaki “Gizlilik ve veriler” ekranından hesap ve ilişkili aktif sunucu kayıtları kalıcı olarak silinebilir. Cihazdaki hesap ve oyun kayıtları da aynı işlemle kaldırılır. Altyapı yedekleri hizmet sağlayıcının sınırlı yedek yaşam döngüsü içinde silinir ve aktif kullanım için geri yüklenmez.</p>
+    <p>Günlük mücadelede hesap silerek yeniden katılımı önlemek için kurulum anahtarı hesap silme işleminden ayrı tutulur. Sunucudaki katılım kaydı yalnız ilgili İstanbul günü ve modunda geçerlidir. Hesap silindiğinde deneme bağlantısı kaldırılır; kullanıcı adı, skor ve oyun geçmişi katılım kaydında tutulmaz. Eski günün katılım kayıtları saatlik bakımda veya sonraki günlük istekte temizlenir. Ham kurulum anahtarı sunucuda saklanmaz; cihazda uygulama verisi temizlenene veya uygulama kaldırılana kadar kalır. Bu mekanizma reklam veya uygulamalar arası takip için kullanılmaz.</p>
     <p>Uygulamaya erişemeyen kullanıcılar <a href="../veri-silme/">web üzerinden silme talebi</a> oluşturabilir.</p>
 
     <h2>Çocukların gizliliği</h2>
