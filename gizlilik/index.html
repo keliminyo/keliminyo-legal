@@ -15,6 +15,9 @@
       <li>Uygulamanın oluşturduğu anonim kullanıcı kimliği.</li>
       <li>Kullanıcı seçerse kullanıcı adı.</li>
       <li>Günlük oyun ilerlemesi, tahmin sonuçları, süreler ve skorlar.</li>
+      <li>Günün Sözü metinleri, paylaşım kurallarına verilen onay, bildirim ve engelleme kayıtları.</li>
+      <li>Oyuncu bir parkur kelimesini bildirirse kelime, parkur bilgisi ve bildiren anonim hesap.</li>
+      <li>Arkadaş odalarındaki kullanıcı adı, tahminler, yarış sonuçları ve oda katılımı.</li>
       <li>Cihazda saklanan oyun istatistikleri, ayarlar ve hatırlatma tercihi.</li>
       <li>Cihazda tutulan rastgele günlük katılım kurulum anahtarı; sunucuda bu anahtarın SHA-256 özeti, İstanbul günü, mücadele modu ve mevcut denemeye ait geçici bağlantı.</li>
     </ul>
@@ -22,14 +25,17 @@
 
     <h2>Kullanım amaçları</h2>
     <p>Veriler günlük oyunu sürdürebilmek, puanı sunucuda doğrulamak, oyun istatistiklerini göstermek, kötüye kullanımı sınırlandırmak ve kullanıcı seçerse kullanıcı adı ile skorunu günlük liderlik tablosunda yayımlamak için kullanılır.</p>
+    <p>Günün Sözü panosunda yayımlanan metin ve kullanıcı adı, paylaşım günü diğer oyunculara gösterilir. Bildirimler ve engelleme kayıtları moderasyon ve pano tercihlerini uygulamak için kullanılır.</p>
 
     <h2>Hizmet sağlayıcı ve paylaşım</h2>
     <p>Sunucu, veritabanı ve anonim oturum hizmeti için Supabase kullanılır. Veriler bu hizmetin altyapısında uygulama işlevlerini sağlamak amacıyla işlenir. Keliminyo kullanıcı verilerini satmaz ve reklam amacıyla paylaşmaz. Ağ iletişimi HTTPS/TLS ile korunur.</p>
+    <p>Moderasyon özeti, bildirilen kelimeyi, bildirildiği andaki paylaşım metnini ve yayımlanan kullanıcı adını inceleme için e-posta sağlayıcısı Resend üzerinden yetkili adrese iletebilir. E-postaya anonim hesap kimlikleri eklenmez.</p>
 
     <h2>Saklama ve silme</h2>
     <p>Hesaba ait sunucu verileri kullanıcı silme işlemini başlatana veya hizmet için gerekli olmadığına karar verilene kadar saklanır. Uygulamadaki “Gizlilik ve veriler” ekranından hesap ve ilişkili aktif sunucu kayıtları kalıcı olarak silinebilir. Cihazdaki hesap ve oyun kayıtları da aynı işlemle kaldırılır. Altyapı yedekleri hizmet sağlayıcının sınırlı yedek yaşam döngüsü içinde silinir ve aktif kullanım için geri yüklenmez.</p>
     <p>Günlük mücadelede hesap silerek yeniden katılımı önlemek için kurulum anahtarı hesap silme işleminden ayrı tutulur. Sunucudaki katılım kaydı yalnız ilgili İstanbul günü ve modunda geçerlidir. Hesap silindiğinde deneme bağlantısı kaldırılır; kullanıcı adı, skor ve oyun geçmişi katılım kaydında tutulmaz. Eski günün katılım kayıtları saatlik bakımda veya sonraki günlük istekte temizlenir. Ham kurulum anahtarı sunucuda saklanmaz; cihazda uygulama verisi temizlenene veya uygulama kaldırılana kadar kalır. Bu mekanizma reklam veya uygulamalar arası takip için kullanılmaz.</p>
     <p>Uygulamaya erişemeyen kullanıcılar <a href="../veri-silme/">web üzerinden silme talebi</a> oluşturabilir.</p>
+    <p>Hesap silme işlemi Günün Sözü paylaşımlarını ve veritabanındaki ilişkili moderasyon kayıtlarını da kaldırır. Önceden iletilen moderasyon e-postaları, inceleme için gerekli olduğu sürece yetkili posta kutusunda saklanabilir. Günlük paylaşım hakkını takip eden anahtar özeti ve gün bilgisi, sonraki günün ilk başarılı paylaşımında temizlenir.</p>
 
     <h2>Çocukların gizliliği</h2>
     <p>Keliminyo'nun beyan edilen hedef kitlesi 13 yaş ve üzeridir; uygulama özellikle çocuklara yönelik tasarlanmamıştır. Keliminyo bilerek 13 yaş altındaki çocuklardan kişisel bilgi istemez.</p>
