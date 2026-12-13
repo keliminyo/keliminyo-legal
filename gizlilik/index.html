@@ -8,40 +8,49 @@
   </head>
   <body><main>
     <h1>Keliminyo Gizlilik Politikası</h1>
-    <p>Bu politika, Keliminyo mobil uygulamasında verilerin nasıl işlendiğini açıklar.</p>
+    <p>Bu politika, Google Play’de yayımlanan Keliminyo Android sürümünde ve hazırlanmakta olan iOS sürümünde verilerin nasıl işlendiğini açıklar.</p>
 
     <h2>Topladığımız veriler</h2>
     <ul>
       <li>Uygulamanın oluşturduğu anonim kullanıcı kimliği.</li>
       <li>Kullanıcı seçerse kullanıcı adı.</li>
       <li>Günlük oyun ilerlemesi, tahmin sonuçları, süreler ve skorlar.</li>
-      <li>Günün Sözü metinleri, paylaşım kurallarına verilen onay, bildirim ve engelleme kayıtları.</li>
+      <li>Günün Sözü metinleri, paylaşım kurallarına verilen onay, şikâyetler ile süreli ve süresiz engelleme kayıtları.</li>
       <li>Oyuncu bir parkur kelimesini bildirirse kelime, parkur bilgisi ve bildiren anonim hesap.</li>
       <li>Arkadaş odalarındaki kullanıcı adı, tahminler, yarış sonuçları ve oda katılımı.</li>
       <li>Cihazda saklanan oyun istatistikleri, ayarlar ve hatırlatma tercihi.</li>
       <li>Cihazda tutulan rastgele günlük katılım kurulum anahtarı; sunucuda bu anahtarın SHA-256 özeti, İstanbul günü, mücadele modu ve mevcut denemeye ait geçici bağlantı.</li>
     </ul>
-    <p>Keliminyo ad, e-posta, konum, rehber, fotoğraf, mikrofon verisi veya reklam kimliği istemez. Bildirimler cihazda planlanır; bildirim anahtarı sunucuya gönderilmez.</p>
+    <p>Keliminyo oynamak için gerçek adını veya e-posta adresini istemez. Uygulama konum, rehber, fotoğraf veya mikrofon izni istemez. Desteğe e-posta gönderirsen adresin ve mesajın talebini yanıtlamak için kullanılır.</p>
+
+    <h2>Günlük hatırlatmalar</h2>
+    <p><strong>Yayımdaki Android sürümü.</strong> Hatırlatmalar cihazda planlanır ve bu hatırlatmalar için sunucuya bildirim adresi gönderilmez.</p>
+    <p><strong>Hazırlanan iOS sürümü.</strong> Hatırlatmayı açtığında Expo bildirim adresin, seçtiğin saat ve cihazının saat dilimi Supabase’de anonim hesabına bağlı olarak saklanır. Expo, bildirim adresini oluşturmak için Apple’ın cihaza verdiği bildirim belirtecini kullanır. Hatırlatma Expo Push Service ve Apple Push Notification service (APNs) üzerinden iletilir. Hatırlatmayı uygulamada kapattığında veya hesabın silindiğinde sunucudaki etkin iOS hatırlatma kaydı kaldırılır. Teslimatı kontrol etmek için bildirim adresi ve gönderim kaydı kısa süre tutulabilir.</p>
 
     <h2>Kullanım amaçları</h2>
     <p>Veriler günlük oyunu sürdürebilmek, puanı sunucuda doğrulamak, oyun istatistiklerini göstermek, kötüye kullanımı sınırlandırmak ve kullanıcı seçerse kullanıcı adı ile skorunu günlük liderlik tablosunda yayımlamak için kullanılır.</p>
-    <p>Günün Sözü panosunda yayımlanan metin ve kullanıcı adı, paylaşım günü diğer oyunculara gösterilir. Bildirimler ve engelleme kayıtları moderasyon ve pano tercihlerini uygulamak için kullanılır.</p>
+    <p>Günün Sözü panosunda yayımlanan metin ve kullanıcı adı, paylaşım günü diğer oyunculara gösterilir. Şikâyetler moderasyon için, engelleme kayıtları ilgili oyuncunun panosunda ve önizlemesinde paylaşımları gizlemek için kullanılır. Uygulama sürümüne göre süreli veya süresiz engelleme seçenekleri sunulur. Engellenen oyuncular ekranı bulunan sürümlerde engelleri görüntüleyebilir ve kaldırabilirsin.</p>
 
     <h2>Hizmet sağlayıcı ve paylaşım</h2>
     <p>Sunucu, veritabanı ve anonim oturum hizmeti için Supabase kullanılır. Veriler bu hizmetin altyapısında uygulama işlevlerini sağlamak amacıyla işlenir. Keliminyo kullanıcı verilerini satmaz ve reklam amacıyla paylaşmaz. Ağ iletişimi HTTPS/TLS ile korunur.</p>
-    <p>Moderasyon özeti, bildirilen kelimeyi, bildirildiği andaki paylaşım metnini ve yayımlanan kullanıcı adını inceleme için e-posta sağlayıcısı Resend üzerinden yetkili adrese iletebilir. E-postaya anonim hesap kimlikleri eklenmez.</p>
+    <p>Moderasyon özeti, bildirilen kelimeyi, bildirildiği andaki paylaşım metnini ve yayımlanan kullanıcı adını inceleme için Resend üzerinden yetkili adrese iletebilir. Bekleyen hesap silme taleplerinde talep numarası, talep zamanı ve varsa kullanıcı adı aynı yolla iletilebilir. Anonim hesap kimliği bu özete eklenmez.</p>
+
+    <h2>İsteğe bağlı kullanım analitiği</h2>
+    <p>Kullanım analitiği başlangıçta kapalıdır. Cihazda izin veya ret tercihi kayıtlı değilse uygulama açılışta izin isteyebilir. “Daha sonra hatırlat” seçeneği olan sürümlerde erteleme bilgisi bu cihazda saklanır. Her ertelemeden en az 48 saat sonra, uygun bir açılışta ve toplam en fazla iki kez tekrar sorulur. Açılışta veya “Gizlilik ve Veriler” bölümünde izin verirsen Google Analytics for Firebase aracılığıyla uygulama açılışları, oturumlar, ekran ziyaretleri, oyun modları, oyun başlangıçları ve sonuçları, yarıda bırakılan oyunlar, süreler ve bonus ipucu kullanımı ölçülür. Bu ölçümler uygulamanın kullanımını ve oyun akışlarını değerlendirmek için Google tarafından işlenir.</p>
+    <p>SDK, ölçüm için takma adlı bir uygulama örneği kimliği, cihaz ve uygulama sürümü bilgileri ile bağlantıdan türetilen yaklaşık bölge gibi teknik verileri işleyebilir. Kullanıcı adı, hesap kimliği, oda kodu, tahmin, kelime, bonus cevabı ve serbest metin Analytics'e gönderilmez. Reklam kimliği toplama, reklam amaçlı veri kullanımı ve reklam kişiselleştirme kapalıdır.</p>
+    <p>İzni aynı ekrandan istediğin zaman geri alabilirsin. İzni geri almak yeni ölçümleri durdurur ve cihazdaki Firebase Analytics verilerinin sıfırlanmasını başlatır. Hesap silme onaylanınca uygulama ayrıca yerel ölçüm kayıtlarını temizler ve analitiği kapatır. Google'a önceden iletilmiş ölçümler ayrı olarak GA4 mülkünün saklama ayarlarına tabidir. Supabase hesabının silinmesi Google’daki ölçümleri geriye dönük olarak silmez. <a href="https://support.google.com/firebase/answer/6318039?hl=tr">Google Analytics veri toplama bilgileri</a></p>
 
     <h2>Saklama ve silme</h2>
-    <p>Hesaba ait sunucu verileri kullanıcı silme işlemini başlatana veya hizmet için gerekli olmadığına karar verilene kadar saklanır. Uygulamadaki “Gizlilik ve veriler” ekranından hesap ve ilişkili aktif sunucu kayıtları kalıcı olarak silinebilir. Cihazdaki hesap ve oyun kayıtları da aynı işlemle kaldırılır. Altyapı yedekleri hizmet sağlayıcının sınırlı yedek yaşam döngüsü içinde silinir ve aktif kullanım için geri yüklenmez.</p>
+    <p>Hesaba ait sunucu verileri, hesap silme talebi onaylanana veya kayıtlar hizmet için gereksiz hale gelene kadar saklanır. “Gizlilik ve Veriler” ekranından gönderilen talep inceleme sırasına alınır. Onaylandığında hesap ve ilişkili etkin sunucu kayıtları silinir, onay kaydındaki hesap ve kurulum bağlantısı kaldırılır. Uygulamadan gönderilen talebin onayı sonraki çevrimiçi açılışta doğrulandığında, o cihazdaki hesap ve oyun kayıtları temizlenir. Tamamlanma bildirimi bu özelliği destekleyen uygulama sürümlerinde görünür. Altyapı yedekleri hizmet sağlayıcısının yedek saklama döngüsüne tabidir.</p>
     <p>Günlük mücadelede hesap silerek yeniden katılımı önlemek için kurulum anahtarı hesap silme işleminden ayrı tutulur. Sunucudaki katılım kaydı yalnız ilgili İstanbul günü ve modunda geçerlidir. Hesap silindiğinde deneme bağlantısı kaldırılır; kullanıcı adı, skor ve oyun geçmişi katılım kaydında tutulmaz. Eski günün katılım kayıtları saatlik bakımda veya sonraki günlük istekte temizlenir. Ham kurulum anahtarı sunucuda saklanmaz; cihazda uygulama verisi temizlenene veya uygulama kaldırılana kadar kalır. Bu mekanizma reklam veya uygulamalar arası takip için kullanılmaz.</p>
-    <p>Uygulamaya erişemeyen kullanıcılar <a href="../veri-silme/">web üzerinden silme talebi</a> oluşturabilir.</p>
+    <p>Uygulamaya erişemiyorsan <a href="../veri-silme/">veri silme sayfasındaki e-posta bağlantısını</a> kullanabilirsin.</p>
     <p>Hesap silme işlemi Günün Sözü paylaşımlarını ve veritabanındaki ilişkili moderasyon kayıtlarını da kaldırır. Önceden iletilen moderasyon e-postaları, inceleme için gerekli olduğu sürece yetkili posta kutusunda saklanabilir. Günlük paylaşım hakkını takip eden anahtar özeti ve gün bilgisi, sonraki günün ilk başarılı paylaşımında temizlenir.</p>
 
     <h2>Çocukların gizliliği</h2>
     <p>Keliminyo'nun beyan edilen hedef kitlesi 13 yaş ve üzeridir; uygulama özellikle çocuklara yönelik tasarlanmamıştır. Keliminyo bilerek 13 yaş altındaki çocuklardan kişisel bilgi istemez.</p>
 
     <h2>Değişiklikler ve iletişim</h2>
-    <p>Politika değişirse bu sayfadaki tarih güncellenir. Gizlilik ve destek soruları için <a href="mailto:keliminyo.destek@gmail.com">keliminyo.destek@gmail.com</a> adresine yazabilirsiniz.</p>
+    <p>Gizlilik ve uygulamayla ilgili sorular için <a href="../destek/">Keliminyo desteğine</a> ulaşabilirsin.</p>
     <footer>© 2026 Keliminyo</footer>
   </main></body>
 </html>
